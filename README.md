@@ -1,11 +1,11 @@
 # NFS Ganesha
-A user mode nfs server implemented in a container. Supports serving NFS (v3, 4.0, 4.1, 4.1 pNFS, 4.2) and 9P.
+A user mode NFS server implemented in a container. Supports serving NFS (v3, 4.0, 4.1, 4.1 pNFS, 4.2) and 9P.
 
 This container uses ephemeral in-memory storage (nfs-ganesha-mem) and is intended for tests and experiments only.
 
 ### Versions
-* nfs-ganesha: 2.6.0
-* nfs-ganesha-mem: 2.6.0
+* nfs-ganesha: 3.0.3
+* nfs-ganesha-mem: 3.0.3
 
 ### Environment Variables
 * `GANESHA_LOGFILE`: log file location
@@ -46,8 +46,9 @@ EXPORT
 ````
 
 ### Usage
+For `vers=4.0`:
 ```bash
-docker run -d --name nfsd vasilev/nfs-ganesha
+docker run -d --name nfsd -p 2049:2049 vasilev/nfs-ganesha
 ```
 
 ### Credits
